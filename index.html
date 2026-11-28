@@ -375,8 +375,7 @@
     <div class="sec-head">
       <p class="eyebrow">Our Weekly Rhythm</p>
       <h2 id="gather-title">There's Always Something <em>Bringing Us Together.</em></h2>
-      <p class="g-intro">From daily practices and weekly gatherings to special monthly events, there's always a way to connect at Yoga in the Grove.</p>
-      <p class="g-intro">Explore what's happening, find what speaks to you, and come join us.</p>
+      <p class="g-intro">Every Wednesday: Hatha Yoga at 6:00 pm, Kirtan at 7:00 pm, then a shared vegetarian meal.</p>
     </div>
 
     <div class="filters" role="group" aria-label="Filter by practice">
@@ -391,41 +390,17 @@
 
     <div class="gatherings" id="gList">
       <a class="g" data-cat="asana" href="calendar.html" data-next="type:asana">
-        <span class="when">Through the Week</span>
+        <span class="when">Every Wednesday</span>
         <h3>Hatha Asana</h3>
         <p>Move, breathe, and reconnect through a practice that welcomes every level.</p>
         <span class="g-next" hidden></span>
         <span class="g-foot"><span class="g-go">Find Your Class <span class="arrow" aria-hidden="true">→</span></span><span class="tag">Asana</span></span></a>
       <a class="g kirtan" data-cat="kirtan" href="calendar.html" data-next="title:Kirtan in the Grove">
-        <span class="when">Evening Gatherings</span>
+        <span class="when">Every Wednesday</span>
         <h3>Candlelit Kirtan</h3>
         <p>An evening of devotion, live harmonium, and shared song. You do not need to be musical.</p>
         <span class="g-next" hidden></span>
         <span class="g-foot"><span class="g-go">Join a Gathering <span class="arrow" aria-hidden="true">→</span></span><span class="tag">Kirtan</span></span></a>
-      <a class="g kirtan" data-cat="kirtan" href="calendar.html">
-        <span class="when">On the New Moon</span>
-        <h3>New Moon Kirtan</h3>
-        <p>A gathering of voices to mark the new moon, with room for every voice.</p>
-        <span class="g-next" hidden></span>
-        <span class="g-foot"><span class="g-go">Join a Gathering <span class="arrow" aria-hidden="true">→</span></span><span class="tag">Kirtan</span></span></a>
-      <a class="g" data-cat="meditation" href="calendar.html" data-next="type:meditation">
-        <span class="when">See the Schedule</span>
-        <h3>Meditation</h3>
-        <p>Sit, settle, and come back to yourself. You are welcome exactly as you are.</p>
-        <span class="g-next" hidden></span>
-        <span class="g-foot"><span class="g-go">Explore Meditation <span class="arrow" aria-hidden="true">→</span></span><span class="tag">Meditation</span></span></a>
-      <a class="g" data-cat="seva" href="calendar.html" data-next="title:Community Seva Morning">
-        <span class="when">Mornings</span>
-        <h3>Morning Seva</h3>
-        <p>Work gloves and a shared purpose at the edge of the Grove.</p>
-        <span class="g-next" hidden></span>
-        <span class="g-foot"><span class="g-go">Get Involved <span class="arrow" aria-hidden="true">→</span></span><span class="tag">Seva</span></span></a>
-      <a class="g" data-cat="workshop" href="calendar.html" data-next="type:workshop">
-        <span class="when">Special Dates</span>
-        <h3>Workshops &amp; Special Events</h3>
-        <p>Deeper sessions and seasonal gatherings for when you want to go further.</p>
-        <span class="g-next" hidden></span>
-        <span class="g-foot"><span class="g-go">Explore Upcoming Events <span class="arrow" aria-hidden="true">→</span></span><span class="tag">Workshop</span></span></a>
     </div>
 
     <div class="gather-foot">
@@ -585,6 +560,8 @@
   nav.addEventListener('click',function(e){if(e.target.closest('a')&&nav.classList.contains('open')){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.textContent='Menu';}});
 
   var buttons=document.querySelectorAll('.filters button'), cards=document.querySelectorAll('#gList .g'), gStatus=document.querySelector('.g-status');
+  /* only show filters that have a card (they come back when a card is added) */
+  buttons.forEach(function(b){ if(b.dataset.f!=='all' && !document.querySelector('#gList .g[data-cat="'+b.dataset.f+'"]')) b.hidden=true; });
   var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   buttons.forEach(function(b){b.addEventListener('click',function(){
     var f=b.dataset.f, n=0;

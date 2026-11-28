@@ -426,6 +426,9 @@
   }
   wire('.seg button','when','data-when');
   wire('.sched-sec .filters button','cat','data-f');
+  /* only show practice filters that have upcoming classes; they come back on their own when one is added */
+  (function(){ var have={}; upcoming().items.forEach(function(it){have[it.e.type]=1;});
+    document.querySelectorAll('.sched-sec .filters button').forEach(function(b){ var f=b.getAttribute('data-f'); if(f!=='all' && !have[f]) b.hidden=true; }); })();
   more.querySelector('button').addEventListener('click',function(){ state.shown+=PAGE; render(); });
 
   /* Sign Up: open the reservation form for that exact class */
